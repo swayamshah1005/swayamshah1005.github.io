@@ -48,6 +48,11 @@ a:focus-visible, .entry:focus-visible, button:focus-visible, input:focus-visible
   padding: clamp(88px, 18vh, 150px) 0 112px;
 }
 .intro { margin-bottom: clamp(48px, 10vh, 78px); }
+.avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  object-fit: cover; margin-bottom: 20px;
+  border: 1px solid var(--line);
+}
 .eyebrow, .lede, .section h2, .entry-meta, .entry-line, .detail-meta, .breadcrumb {
   color: var(--muted);
 }
