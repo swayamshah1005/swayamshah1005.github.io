@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carbon Fiber Front Suspension A-Arms · Bruin Formula Racing · Swayam Shah</title>
+  <meta name="description" content="Redesigning FSAE front suspension A-arms from 4130 steel to carbon fiber composite: load cases, FEA margins, and a new metal-to-composite interface." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23050505' rx='4'/%3E%3Ctext x='12' y='17' font-size='14' text-anchor='middle' fill='%23f4f2e8' font-family='sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<a class="back-link" href="../index.html" aria-label="Back to home">‹</a>
+
+<div class="detail-shell">
+  <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+    <a href="../index.html">Work</a><span>›</span><span>Bruin Formula Racing</span>
+  </nav>
+
+  <article class="reveal">
+    <header class="detail-header">
+      <h1>Carbon Fiber Front Suspension A-Arms</h1>
+      <p class="detail-meta">Suspension &amp; Vehicle Dynamics Subteam Member · Bruin Formula Racing (FSAE), UCLA</p>
+    </header>
+
+    <ul class="detail-list">
+      <li><strong>Role:</strong> Suspension &amp; Vehicle Dynamics Subteam Member at Bruin Formula Racing (FSAE), UCLA.</li>
+      <li><strong>Timing:</strong> Sep 2025 – Present.</li>
+      <li><strong>Location:</strong> Los Angeles, California.</li>
+    </ul>
+
+    <div class="skill-row">
+      <span class="tag">SolidWorks</span><span class="tag">ANSYS FEA</span><span class="tag">Composite Design</span>
+      <span class="tag">Buckling Analysis</span><span class="tag">Excel Solver / Trade Studies</span><span class="tag">Vehicle Dynamics</span>
+      <span class="tag">DFM</span><span class="tag">Fastener &amp; Adhesive Joint Design</span>
+    </div>
+
+    <div class="cs">
+
+      <div class="cs-section">
+        <div class="cs-label">Overview</div>
+        <div class="cs-body">
+          <p>The previous-generation front A-arms were 4130 steel: strong and well-understood, but heavy. I helped redesign them in carbon fiber composite, which meant sizing every tube against four real load cases, engineering a new metal-to-composite interface that didn't exist in the steel design, and defending every mass savings claim with a margin of safety, not just a lighter part on a scale.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Problem</div>
+        <div class="cs-body">
+          <p>Unsprung and rotating mass directly costs cornering and acceleration performance. The A-arms were an obvious, well-characterized target for mass reduction, but "replace steel with carbon fiber" isn't a material swap you can do part-for-part. Composite tubes can't be threaded, welded, or clevised the way steel can, so the real engineering problem was designing an entirely new metal-to-composite interface while still clearing every load case the suspension actually sees.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Requirements</div>
+        <div class="cs-body">
+          <ul>
+            <li>Positive margin of safety (yield and ultimate) across four governing load cases: linear acceleration (1.6g longitudinal), braking (2.0g longitudinal), acceleration with cornering (0.53g long / 1.62g lateral), and braking with cornering (0.99g long / 1.43g lateral).</li>
+            <li>A metal interface at every rod-end/pushrod hardpoint, since composite tube can't be threaded or clevised directly.</li>
+            <li>Fabrication inside team shop capability and budget for a full front + rear A-arm set.</li>
+            <li>Mass reduction that doesn't turn a known-reliable component into an unknown-reliability one.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Design Process</div>
+        <div class="cs-body">
+          <p>I built an iterative sizing loop: input suspension geometry and vehicle-dynamics parameters → resolve the axial tube force in every member for every load case → compute margin of safety (yield and ultimate) on the governing case per tube → iterate suspension geometry to reduce peak force and iterate wall thickness/OD to close out low margins, repeating until every tube cleared its governing case. I documented the model's limitations up front rather than after the fact: only axial tension/compression is considered (no bending), pushrod motion isn't modeled, and tire loads are assumed to act at the center of the contact patch. It's a deliberately simplified model chosen for a fast, conservative first-pass sizing, not a final structural certification.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Engineering Decisions</div>
+        <div class="cs-body">
+          <ul>
+            <li><strong>Sized composite tubes for compression only</strong>, deliberately skipping a tensile check on the carbon fiber itself. In a bonded tube/plug joint, the epoxy bond shears at a much lower load than the CF would ever fail in tension, so a tensile-strength check on the tube material answers the wrong question. Sizing against compression (buckling) captures the failure mode that actually governs this joint architecture.</li>
+            <li><strong>Ran an Excel Solver trade study across every OD/ID combination ACP Composites actually sells</strong>, rather than solving for a theoretical tube size that might not exist as a stock part; every member was mapped to the smallest catalog tube that still cleared its margin of safety.</li>
+            <li><strong>Chose uni-rolled carbon fiber over twill-rolled.</strong> Structurally the two layups are identical; twill only offers a cosmetic weave and marginally better abrasion resistance. At roughly $1,000 vs. $1,400 per tube set, uni-rolled was the clear choice, saving about $400 for zero structural cost.</li>
+            <li><strong>Designed 6061-T6 aluminum "wafers" and plugs</strong> as the transition interface between composite tube and rod-end/pushrod hardpoints. Plug insert length was calculated from thread-engagement and adhesive-shear equations, not guessed; each plug's minimum insert length was sized against the shear capacity of the bonded joint with margin.</li>
+            <li><strong>Accepted a mass tradeoff on the wafers themselves.</strong> Every composite tube got dramatically lighter than its steel predecessor (up to −59% on some members), but the aluminum wafers are a new part that didn't exist in an all-steel arm, and some came in heavier than the equivalent steel node in isolation. The net result across the full assembly was still a 20% mass reduction. The win comes from the tubes, and wafer mass is the honest cost of the composite-to-metal transition.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">CAD</div>
+        <div class="gallery cols-3">
+          <div class="gallery-item">
+            <img src="../images/cf-aarm-cad.jpg" alt="Carbon fiber A-arm SolidWorks render" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">CF A-arm assembly: uni-rolled tubes + 6061-T6 aluminum wafer + plugs + rod ends</div>
+          </div>
+          <div class="gallery-item">
+            <img src="../images/cf-aarm-assembly-top.jpg" alt="A-arm assembly, top view" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Assembly, top view: connects chassis to upright, constrained to 1 DOF</div>
+          </div>
+          <div class="gallery-item">
+            <img src="../images/cf-aarm-assembly-bottom.jpg" alt="A-arm assembly, bottom view" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Assembly, bottom view: pushrod tab and rod-end interfaces</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Analysis</div>
+        <div class="cs-body">
+          <p>Every tube was checked by hand against all four load cases; the tables and images below show where each member ended up and how the material trade study was resolved.</p>
+        </div>
+        <details class="subsection">
+          <summary>Governing load case per member (ANSYS FEA)</summary>
+          <div class="subsection-body">
+            <p>The rear lower member is the true limiting case for the whole redesign, with an MS-Ultimate of 0.34 under linear acceleration, the tightest margin on the car. Every iteration of the sizing loop had to be re-checked against that specific member.</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Member</th><th>Governing Case</th><th>Max Stress (psi)</th><th>MS-Yield</th><th>MS-Ultimate</th></tr></thead>
+                <tbody>
+                  <tr><td>Front Upper Wafer</td><td>Accel w/ Cornering</td><td>12,916</td><td class="flag-ok">3.17</td><td class="flag-ok">3.90</td></tr>
+                  <tr><td>Front Lower Wafer</td><td>Braking</td><td>29,117</td><td class="flag-tight">0.85</td><td class="flag-tight">1.18</td></tr>
+                  <tr><td>Rear Upper Wafer</td><td>Accel w/ Cornering</td><td>31,436</td><td class="flag-tight">0.71</td><td class="flag-tight">1.01</td></tr>
+                  <tr><td>Rear Lower Wafer</td><td>Linear Accel</td><td>47,396</td><td class="flag-tight">0.14</td><td class="flag-tight">0.34</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="gallery cols-1" style="margin-top:10px;">
+              <div class="gallery-item">
+                <img src="../images/cf-aarm-fea.jpg" alt="ANSYS FEA von Mises stress on front upper wafer" onclick="openLightbox(this.src)" loading="lazy" />
+                <div class="gallery-caption">Front upper wafer FEA: von Mises stress under Accel w/ Cornering (MS-Y 3.17, MS-U 3.90)</div>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="subsection">
+          <summary>OD/ID optimization &amp; material trade study</summary>
+          <div class="subsection-body">
+            <p>An Excel Solver model mapped MS-Ultimate for every member against every ACP Composites uni-roll stock size, so each tube could be matched to the smallest catalog part that still cleared its margin, with no custom tube sizes and no overkill.</p>
+            <div class="gallery cols-2">
+              <div class="gallery-item">
+                <img src="../images/cf-aarm-od-id.jpg" alt="OD/ID optimization table" onclick="openLightbox(this.src)" loading="lazy" />
+                <div class="gallery-caption">Excel Solver trade study across every stock ACP Composites uni-roll size</div>
+              </div>
+              <div class="gallery-item">
+                <img src="../images/cf-aarm-material.jpg" alt="Uni-rolled vs twill-rolled CF comparison" onclick="openLightbox(this.src)" loading="lazy" />
+                <div class="gallery-caption">Identical strength, uni-rolled vs. twill-rolled: uni-rolled selected, ~$400 cheaper per set</div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Manufacturing</div>
+        <div class="cs-body">
+          <p>Steel wafers are CNC-machined from sheet stock (outsourced); aluminum plugs and CF tubes are cut to length in-house on the bandsaw and lathe; plugs are bonded into tube ends and pushrod tabs welded onto the wafers, sequenced across the team's build timeline to match the manufacturing plan.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Testing</div>
+        <div class="cs-body">
+          <p>Validation to date is virtual: ANSYS FEA was run on every wafer against all four load cases to catch geometry-specific stress concentrations (fillets, hole edges) that the hand-calculated tube margins can't see, since the wafers are the geometrically complex, hard-to-hand-calculate parts of the assembly.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Validation</div>
+        <div class="cs-body">
+          <p>FEA margins were cross-checked against the hand-calculated axial tube margins for consistency, and both methods agreeing on which members and load cases govern (front lower under braking, rear lower under linear acceleration) gave confidence the hand model wasn't missing a load path. Physical build and on-car strain-gauge validation are the next phase, following the manufacturing plan above.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Challenges</div>
+        <div class="cs-body">
+          <p>The rear lower member barely clears its own margin, which meant it drove nearly every downstream design decision. Sizing the aluminum plug insert length correctly (deep enough to survive shear, not so deep it interferes with the tube) required combining fastener thread-engagement equations with adhesive shear equations that aren't normally used together. And reconciling hand-calculated axial margins with ANSYS's geometry-specific stress concentrations on the wafers took a few iterations of wafer geometry before the two methods agreed.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Lessons Learned</div>
+        <div class="cs-body">
+          <p>A simplified model is only useful if you're honest about what it doesn't capture: documenting the axial-only, no-bending assumption up front is what made the hand calculation trustworthy as a first pass, instead of a false sense of precision. Switching material isn't just "swap the tube": the real design problem is the new interface between two materials that can't be welded or threaded together, and that interface can end up dominating both the mass budget and the analysis effort.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Future Improvements</div>
+        <div class="cs-body">
+          <p>Extend the model to include bending and pushrod-motion effects the current axial-only analysis skips; finish ANSYS validation on the remaining wafers still being weight-cut; and once the set is manufactured, correlate hand/FEA margins against strain-gauge data from an on-car test, closing the loop the same way the Baja gearbox project does.</p>
+        </div>
+      </div>
+
+      <div class="media-links">
+        <a href="../pdfs/cf-aarms-design-review.pdf" target="_blank" class="media-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Full Design Review (PDF)
+        </a>
+        <a href="../files/od-id-optimization-rear-tubing.csv" download class="media-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          OD/ID Optimization Data (CSV)
+        </a>
+      </div>
+
+    </div>
+  </article>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="lightbox-close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

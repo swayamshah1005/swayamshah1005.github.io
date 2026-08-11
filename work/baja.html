@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gearbox Durability Test Stand · Bruin Baja Racing · Swayam Shah</title>
+  <meta name="description" content="Fatigue-testing a Bruin Baja Racing gearbox to failure: custom test stand, Hall-effect sensing, and a Miner's Rule fatigue model." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23050505' rx='4'/%3E%3Ctext x='12' y='17' font-size='14' text-anchor='middle' fill='%23f4f2e8' font-family='sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<a class="back-link" href="../index.html" aria-label="Back to home">‹</a>
+
+<div class="detail-shell">
+  <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+    <a href="../index.html">Work</a><span>›</span><span>Bruin Baja Racing</span>
+  </nav>
+
+  <article class="reveal">
+    <header class="detail-header">
+      <span class="detail-badge">★ Flagship Project</span>
+      <h1>Gearbox Durability Test Stand</h1>
+      <p class="detail-meta">Destructive Testing Engineer · Bruin Baja Racing (SAE), UCLA</p>
+    </header>
+
+    <ul class="detail-list">
+      <li><strong>Role:</strong> Destructive Testing Engineer at Bruin Baja Racing (SAE), UCLA.</li>
+      <li><strong>Timing:</strong> Sep 2025 – Present.</li>
+      <li><strong>Location:</strong> Los Angeles, California.</li>
+    </ul>
+
+    <div class="skill-row">
+      <span class="tag">SolidWorks</span><span class="tag">Fatigue Testing</span><span class="tag">Gear Design</span>
+      <span class="tag">Test Stand Design</span><span class="tag">Hall-Effect Sensing</span><span class="tag">Hydraulic Systems</span>
+      <span class="tag">Miner's Rule</span><span class="tag">CNC/Manual Machining</span><span class="tag">Welding</span><span class="tag">Python</span>
+    </div>
+
+    <div class="cs">
+
+      <div class="cs-section">
+        <div class="cs-label">Overview</div>
+        <div class="cs-body">
+          <p>Bruin Baja Racing races a single-cylinder-engine off-road vehicle through a chain-driven gearbox that had, across multiple competition seasons, never recorded a tooth fatigue failure. I built the test infrastructure, a full engine/gearbox/hydraulic-brake test stand with custom instrumentation, to turn that anecdote into an actual fatigue-life number, so the team can make its next gearbox design decision from data instead of a guess.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Problem</div>
+        <div class="cs-body">
+          <p>Zero recorded failures is ambiguous, not reassuring. Either the gearing is correctly sized for the loads it sees, or it's overbuilt and carrying rotating mass the car doesn't need in an acceleration-limited off-road event. Guessing wrong in either direction is expensive: undersize it and a tooth shears mid-race; leave it overbuilt and the team is hauling around dead weight it could have cut. Nobody had a way to distinguish the two cases, because nobody had ever measured how many load cycles the gearbox could actually survive under race-representative torque. That's the gap this project closes.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Requirements</div>
+        <div class="cs-body">
+          <ul>
+            <li>Reproduce the two dominant on-vehicle loading events: continuous engine torque and braking-induced torque transients.</li>
+            <li>Run unattended for tens of thousands of cycles without operator intervention or contact-wear failure in the instrumentation itself.</li>
+            <li>Estimate applied torque and count cycles non-invasively, without permanently modifying any raceable component.</li>
+            <li>Load the actual competition engine and gearbox directly, with no substitute dynamometer, so results transfer straight to the real drivetrain.</li>
+            <li>Stay within student-team fabrication capability and budget: welded steel frame, mill/lathe work, off-the-shelf sensors and hydraulics.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Design Process</div>
+        <div class="cs-body">
+          <p>I started from the physics, not the fixture. A gear tooth fails as a cantilever beam in bending, so tooth-root bending stress under the transmitted tangential load is the controlling fatigue variable. I derived that stress equation for the input gear pair and scaled it through the gearbox's 7.1:1 overall ratio (48/18 × 48/18), which meant I always knew what braking torque corresponded to what tooth-root stress before I ever built anything. From there I sized the frame and mounting interfaces, then designed the braking subsystem that would apply that torque, and closed the loop with a Python Miner's Rule model that takes the measured stress and predicts remaining fatigue life against a reference S-N curve.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Engineering Decisions</div>
+        <div class="cs-body">
+          <ul>
+            <li><strong>Reused the real hydraulic disc brake as the load source</strong> instead of building a separate dynamometer. A hydraulic pancake jack loads the brake master cylinder through a load cell; line pressure drives the caliper piston, which drives friction force at the rotor, which drives braking torque at the rotor radius. That load path matches exactly what the vehicle sees under real braking, at the cost of friction-coefficient drift with rotor temperature, which I characterized from 95→40 mph brake cycles up to 1200°F rotor temperature to bound its effect on torque control.</li>
+            <li><strong>Machined a custom step-down shaft coupler.</strong> The engine output shaft and gearbox input shaft are different diameters, so no off-the-shelf coupler mates them. I designed and machined a keyed, two-diameter coupler on the lathe and mill to transmit torque without backlash that would corrupt the cycle count.</li>
+            <li><strong>Chose a Hall-effect sensor over a contact tachometer</strong> for cycle counting. A contact sensor wears out well before 100,000 cycles; a Hall-effect sensor at a fixed air gap counts revolutions with zero contact wear, which was non-negotiable for a test meant to run unattended that long.</li>
+            <li><strong>Ran the fatigue test at an elevated, non-nominal stress</strong> instead of the vehicle's real operating stress. At nominal torque the gear only sees ~23 ksi at the tooth root, and a fatigue test there would need an impractically large number of cycles to produce a result. I instead solved for the braking torque that drives the tooth root to 105 ksi and ran the accelerated test at that condition, then used the S-N curve to translate the result back to real-world life, which is standard fatigue-testing practice.</li>
+            <li><strong>Used AISI 4340 as the reference S-N curve</strong> since the gear supplier doesn't publish fatigue data, paired with a simplified Basquin/Miner's Rule model I wrote in Python rather than a commercial fatigue package. The priority was fast iteration on "what torque hits what stress," not a certification-grade report.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">CAD</div>
+        <div class="gallery cols-2">
+          <div class="gallery-item">
+            <img src="../images/gearbox-test-stand.jpg" alt="Gearbox test stand SolidWorks assembly" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Full test stand assembly: engine + gearbox on A36 steel frame, joined by the custom step-down shaft coupler</div>
+          </div>
+          <div class="gallery-item">
+            <img src="../images/gearbox-cad.jpg" alt="Gearbox CAD render" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Gearbox CAD: 48/18 × 48/18 = 7.1:1 overall reduction</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Analysis</div>
+        <div class="cs-body">
+          <p>Two coupled models drive this project: a hand-derived stress model that says what torque produces what tooth-root stress, and a Miner's Rule fatigue model that says how many cycles that stress can survive. The tables below are the same derivations shown in the gallery images, laid out for reference.</p>
+        </div>
+        <details class="subsection">
+          <summary>Gear tooth load &amp; stress derivation</summary>
+          <div class="subsection-body">
+            <p>Input gear geometry: pitch radius R<sub>p</sub> = 0.725 in, tooth (face) thickness w = 0.153 in, root-to-load distance a = 0.22 in, tooth thickness at root b = 0.375 in. Tangential force F<sub>t</sub> = T<sub>engine</sub> / R<sub>p</sub>; output torque T<sub>output</sub> = 7.1 × T<sub>engine</sub> through the two-stage 48/18 reduction. Tooth-root bending stress follows the cantilever-beam relation σ = 6Fℓ / (w·b²), evaluated at the root fillet, the standard first-pass check for gear tooth bending fatigue.</p>
+            <div class="gallery cols-1">
+              <div class="gallery-item">
+                <img src="../images/gearbox-gear-loads.jpg" alt="Input gear load calculations" onclick="openLightbox(this.src)" loading="lazy" />
+                <div class="gallery-caption">Tooth-root bending stress derivation, sketched free-body and closed-form result</div>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="subsection">
+          <summary>Miner's Rule fatigue model (Python)</summary>
+          <div class="subsection-body">
+            <p>Material reference: AISI 4340, fatigue strength coefficient σ<sub>f</sub>′ = 939.21 MPa, fatigue strength exponent b = −0.09, endurance limit = 159 MPa. The script solves the Basquin relation for cycles-to-failure at a given stress, then applies a simplified Miner's Rule (damage = n<sub>i</sub> / N<sub>f</sub>) for the constant-torque case. At the accelerated test condition of 45 Nm input torque (23,077.9 psi / 159.1 MPa at the tooth root), the model predicts roughly 369 million cycles of remaining life before tooth-root fatigue failure, a result consistent with the "zero recorded failures" observation, and the first analytical support for the overbuilt-gearbox hypothesis this project set out to test empirically.</p>
+            <div class="gallery cols-1">
+              <div class="gallery-item">
+                <img src="../images/gearbox-miners-rule.jpg" alt="Miner's Rule and AISI 4340 S-N curve" onclick="openLightbox(this.src)" loading="lazy" />
+                <div class="gallery-caption">AISI 4340 S-N curve, idealized vs. realistic loading simulation, and Python Miner's Rule output</div>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="subsection">
+          <summary>Brake system load path</summary>
+          <div class="subsection-body">
+            <p>Full free-body chain from input to output torque: hydraulic jack force → master cylinder pressure → brake line pressure → caliper piston force → friction force at the rotor → braking torque at the rotor radius. Each stage was sized and cross-checked by hand before being trusted as the test's torque-control mechanism.</p>
+            <div class="gallery cols-1">
+              <div class="gallery-item">
+                <img src="../images/gearbox-brake-system.jpg" alt="Brake stand CAD and free-body force chain" onclick="openLightbox(this.src)" loading="lazy" />
+                <div class="gallery-caption">Brake subassembly: master cylinder, load cell, hydraulic pancake jack, with the full jack-to-rotor force chain</div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Manufacturing</div>
+        <div class="cs-body">
+          <p>The frame is A36 steel, welded in-house with dedicated engine-mounting holes and gearbox mounting tabs sized for a direct bolt-up of both units. The step-down shaft coupler was the most demanding part: a keyed, two-diameter piece machined on the mill and lathe to hold both shaft diameters and the keyway within tolerance, since any play in that joint would corrupt the Hall-effect cycle count. The brake stand's hydraulic hardware (pancake jack, master cylinder, load cell) is off-the-shelf, sized by the hand calculations above rather than by guesswork.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Testing</div>
+        <div class="cs-body">
+          <p>With the engine held at constant speed and the hydraulic brake stand applying a constant, calibrated braking torque, the Hall-effect sensor logged shaft revolutions continuously while the brake-line pressure sensor logged applied load in real time, giving a synchronized cycles-vs-load dataset for the full test duration. The rig accumulated more than 100,000 fatigue cycles at the accelerated test condition without a recorded tooth failure.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Validation</div>
+        <div class="cs-body">
+          <p>I checked the accumulated cycle count against the Miner's Rule prediction for the same stress state, using the empirical result as a check on the analytical model rather than the reverse: if the gear had failed well short of the predicted life, that would flag an error in the stress model or a material defect. Surviving past 100,000 cycles at an accelerated stress condition is consistent with the model's prediction of substantial remaining fatigue margin, the first empirical support for the overbuilt-gearbox hypothesis the whole project exists to test.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Challenges</div>
+        <div class="cs-body">
+          <p>"Apply a known torque" turned out to be five physical conversions chained together (jack force → master cylinder pressure → line pressure → caliper force → rotor friction torque), and I had to validate every link by hand before trusting the final number. Friction coefficient drift with brake temperature meant torque wasn't perfectly constant over a long run, which I bounded rather than eliminated. And a part that looks trivial on paper, a shaft coupler, became a real machining and tolerancing exercise once the two shafts turned out to be different diameters.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Lessons Learned</div>
+        <div class="cs-body">
+          <p>"No failures recorded" is not the same as "no risk." A defensible design decision needs a controlled, repeatable test, not an absence of anecdotal failures. I also learned to design the fixture around its instrumentation from day one (Hall-effect air gap, sensor placement, cabling all had to be in the CAD before any welding happened) rather than retrofitting sensors onto a finished stand. And a simple Python fatigue model let me iterate on test parameters in minutes instead of waiting on a full FEA turnaround for every "what if."</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Future Improvements</div>
+        <div class="cs-body">
+          <p>Run FEA on the test stand's own high-stress components (coupler, mounting tabs) to confirm the fixture isn't the limiting part; move the Hall-effect and pressure-sensor logging onto a persistent DAQ so cycle/load history survives beyond one session; replace the generic AISI 4340 S-N curve with an empirically-fit one once enough cycle data accumulates; and if the overbuilt hypothesis holds up under more testing, use the confirmed margin to justify a mass-reduction redesign of the gearbox internals.</p>
+        </div>
+      </div>
+
+      <div class="media-links">
+        <a href="../pdfs/gearbox-fatigue-life-testing.pdf" target="_blank" class="media-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Full Design Review (PDF)
+        </a>
+      </div>
+
+    </div>
+  </article>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="lightbox-close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

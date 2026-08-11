@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inferno Drone · Swayam Shah</title>
+  <meta name="description" content="A quadcopter frame with a servo-actuated flamethrower: internal wire routing, TPA landing legs, and a full physical build." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23050505' rx='4'/%3E%3Ctext x='12' y='17' font-size='14' text-anchor='middle' fill='%23f4f2e8' font-family='sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<a class="back-link" href="../index.html" aria-label="Back to home">‹</a>
+
+<div class="detail-shell">
+  <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+    <a href="../index.html">Work</a><span>›</span><span>Inferno Drone</span>
+  </nav>
+
+  <article class="reveal">
+    <header class="detail-header">
+      <h1>Inferno Drone</h1>
+      <p class="detail-meta">Quadcopter with Servo-Actuated Flamethrower · UCLA MAE Design Course</p>
+    </header>
+
+    <ul class="detail-list">
+      <li><strong>Role:</strong> Mechanical Design, UCLA MAE Design Course team project.</li>
+      <li><strong>Team:</strong> Carlos Alvarez-Rivera, Min Hein Htet, Swayam Shah, Taiyu Chen.</li>
+      <li><strong>Timing:</strong> 2025.</li>
+    </ul>
+
+    <div class="skill-row">
+      <span class="tag">SolidWorks</span><span class="tag">Quadcopter Design</span><span class="tag">3D Printing</span>
+      <span class="tag">Servo Actuation</span><span class="tag">System Integration</span><span class="tag">Avionics Packaging</span>
+    </div>
+
+    <div class="cs">
+
+      <div class="cs-section">
+        <div class="cs-label">Design Problem</div>
+        <div class="cs-body">
+          <p>Design a quadcopter frame that is structurally sound, aesthetically clean, and capable of carrying and actuating a front-mounted HackSmith Mini-Saber flamethrower via servo mechanism.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">CAD Design</div>
+        <div class="gallery cols-2">
+          <div class="gallery-item">
+            <img src="../images/drone-cad-trimetric.jpg" alt="Drone SolidWorks trimetric view" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">SolidWorks trimetric: cylindrical arms, acrylic plates, 3D-printed motor mounts, servo flamethrower bracket</div>
+          </div>
+          <div class="gallery-item">
+            <img src="../images/drone-cad-multiview.jpg" alt="Drone SolidWorks multiview" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Front / Left / Top / Trimetric: all wiring routed through cylindrical arm ID</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Physical Build</div>
+        <div class="gallery cols-2">
+          <div class="gallery-item">
+            <img src="../images/drone-build-left.jpg" alt="Drone assembled frame" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Assembled frame: cylindrical PLA arms, acrylic top plate, TPA landing legs</div>
+          </div>
+          <div class="gallery-item">
+            <img src="../images/drone-build-servo.jpg" alt="Servo flamethrower mount detail" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Servo mount detail: copper bracket actuates flamethrower trigger on front arm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Flight Demo</div>
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="../images/drone-build-left.jpg">
+            <source src="../videos/drone-demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Key Design Decision</div>
+        <div class="cs-body">
+          <p>Cylindrical arm geometry reduced weight and enabled internal wire routing, eliminating exposed harnesses and snag risk. The critical constraint: arm inner diameter had to clear the full wire bundle cross-section, which required planning the bundle before finalizing arm sizing. TPA (thermoplastic elastomer) legs absorbed landing impacts without cracking, unlike rigid PLA alternatives tested earlier.</p>
+        </div>
+      </div>
+
+      <div class="media-links">
+        <a href="../pdfs/inferno-drone-presentation.pdf" target="_blank" class="media-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Full Presentation (PDF)
+        </a>
+      </div>
+
+    </div>
+  </article>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="lightbox-close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

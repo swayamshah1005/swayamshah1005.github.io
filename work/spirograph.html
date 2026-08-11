@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spirograph Drawing Mechanism · Swayam Shah</title>
+  <meta name="description" content="A gear-and-linkage drawing mechanism verified for 1-DOF mobility via the Kutzbach criterion, with MATLAB kinematic and force analysis." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23050505' rx='4'/%3E%3Ctext x='12' y='17' font-size='14' text-anchor='middle' fill='%23f4f2e8' font-family='sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<a class="back-link" href="../index.html" aria-label="Back to home">‹</a>
+
+<div class="detail-shell">
+  <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+    <a href="../index.html">Work</a><span>›</span><span>Spirograph</span>
+  </nav>
+
+  <article class="reveal">
+    <header class="detail-header">
+      <h1>Spirograph Drawing Mechanism</h1>
+      <p class="detail-meta">Mechanism Design · UCLA MAE 162A, Mechanism Design Course</p>
+    </header>
+
+    <ul class="detail-list">
+      <li><strong>Role:</strong> Mechanism Design, UCLA MAE 162A course project.</li>
+      <li><strong>Timing:</strong> 2025.</li>
+    </ul>
+
+    <div class="skill-row">
+      <span class="tag">SolidWorks</span><span class="tag">Kinematics</span><span class="tag">Kutzbach Criterion</span>
+      <span class="tag">Vector Loop Analysis</span><span class="tag">MATLAB</span><span class="tag">Gear Design</span><span class="tag">3D Printing</span>
+    </div>
+
+    <div class="cs">
+
+      <div class="cs-section">
+        <div class="cs-label">Mechanism Analysis</div>
+        <div class="cs-body">
+          <p>Verified 1-DOF mobility using the Kutzbach criterion: m = 3(n−1) − 2j₁ − j₂. With n=5 links and j₁=6 full joints, the raw result is m=0, but meshing gears are an exception that subtract one additional DOF, giving actual mobility m=1. Position and velocity analysis used MATLAB vector loop equations solved via fsolve; acceleration analysis derived kinematic coefficients from the Jacobian.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">CAD &amp; Physical Build</div>
+        <div class="gallery cols-3">
+          <div class="gallery-item">
+            <img src="../images/spirograph-cad.jpg" alt="Spirograph SolidWorks CAD" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">SolidWorks assembly: 95T ring gear (190mm PD), 30T driving gear (60mm PD), adjustable pen arm (150mm)</div>
+          </div>
+          <div class="gallery-item">
+            <img src="../images/spirograph-build.jpg" alt="3D printed spirograph" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">3D printed PLA build: adjustable pivot point changes output curve geometry</div>
+          </div>
+          <div class="gallery-item">
+            <img src="../images/spirograph-pattern.jpg" alt="Spirograph output drawing pattern" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Output pattern drawn by the mechanism at a fixed pivot setting</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Mechanism Demo</div>
+        <div class="video-wrap">
+          <video controls preload="metadata" poster="../images/spirograph-build.jpg">
+            <source src="../videos/spirograph-demo.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">MATLAB Force Analysis</div>
+        <div class="gallery cols-1">
+          <div class="gallery-item">
+            <img src="../images/spirograph-analysis.jpg" alt="MATLAB kinematics analysis" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">MATLAB kinematic analysis: position/velocity via vector loop, force analysis yielding T_motor = 0.003147 N·m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Design Challenge</div>
+        <div class="cs-body">
+          <p>Gear mate constraints in SolidWorks required careful attention to pitch circle tangency. Misalignment caused significant assembly failures and needed iterative axis repositioning. In physical testing, the pen arm tended to push paper off the tray, pointing to a need for a paper-retention feature and larger pen slot clearance in the next iteration.</p>
+        </div>
+      </div>
+
+      <div class="media-links">
+        <a href="../pdfs/spirograph-presentation.pdf" target="_blank" class="media-link">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Full Presentation (PDF)
+        </a>
+      </div>
+
+    </div>
+  </article>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="lightbox-close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wearable Multimodal Sensing Platform · HI Lab · Swayam Shah</title>
+  <meta name="description" content="Custom low-power multilayer PCB and data pipeline for a wearable pain-research sensing platform, built at UCLA's Human-Centered Computing & Intelligent Sensing Lab." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23050505' rx='4'/%3E%3Ctext x='12' y='17' font-size='14' text-anchor='middle' fill='%23f4f2e8' font-family='sans-serif' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+<a class="back-link" href="../index.html" aria-label="Back to home">‹</a>
+
+<div class="detail-shell">
+  <nav class="breadcrumb reveal" aria-label="Breadcrumb">
+    <a href="../index.html">Work</a><span>›</span><span>HI Lab</span>
+  </nav>
+
+  <article class="reveal">
+    <header class="detail-header">
+      <h1>Wearable Multimodal Sensing Platform</h1>
+      <p class="detail-meta">Undergraduate Research Intern · Human-Centered Computing &amp; Intelligent Sensing Lab, UCLA</p>
+    </header>
+
+    <ul class="detail-list">
+      <li><strong>Role:</strong> Undergraduate Research Intern at the Human-Centered Computing &amp; Intelligent Sensing Lab, UCLA.</li>
+      <li><strong>Timing:</strong> Jun 2026 – Present.</li>
+      <li><strong>Location:</strong> Los Angeles, California.</li>
+    </ul>
+
+    <div class="skill-row">
+      <span class="tag">Altium Designer</span><span class="tag">PCB Design</span><span class="tag">ESP32-S3 Firmware</span>
+      <span class="tag">Power Budgeting</span><span class="tag">Sensor Integration</span><span class="tag">MQTT</span>
+      <span class="tag">FastAPI</span><span class="tag">WebSockets</span><span class="tag">DFM (Wearables)</span>
+    </div>
+
+    <div class="cs">
+
+      <div class="cs-section">
+        <div class="cs-label">Overview</div>
+        <div class="cs-body">
+          <p>I'm building the hardware and data-pipeline backbone for a wearable device the lab uses to study pain in context, continuously logging physiological and environmental signals instead of relying on episodic self-report. My scope covers the custom multilayer PCB (Altium), the low-power architecture around it, and the live data pipeline that gets sensor data off the device and onto a monitoring dashboard.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Problem</div>
+        <div class="cs-body">
+          <p>Pain research typically relies on self-reported scales, which are episodic and subjective, capturing how someone rates their pain when asked rather than the continuous physiological and environmental context around it. The lab's context-aware approach needs continuous physiological signals correlated with environmental conditions to understand what's actually happening in the body and surroundings around a pain event. That requires a purpose-built wearable that can log many sensor channels simultaneously, for hours at a time, without becoming a burden to wear.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Requirements</div>
+        <div class="cs-body">
+          <ul>
+            <li>Small and light enough to be worn continuously without interfering with daily activity.</li>
+            <li>Battery life long enough to cover a realistic study session on a wearable-sized cell.</li>
+            <li>Simultaneous sampling of eight physiological/environmental sensor channels.</li>
+            <li>Live data streaming for researchers to monitor a session as it happens, plus local storage so a dropped wireless link never loses data.</li>
+            <li>A design that can actually be manufactured and repeated across multiple study participants, not a one-off breadboard.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Design Process</div>
+        <div class="cs-body">
+          <p>I started by listing the eight sensor channels the study needed along with each one's sampling-rate and power requirements, which set the power and I/O budget for the whole system. I chose the ESP32-S3 as the compute/wireless core, then moved into Altium Designer for schematic capture and multilayer layout, iterating the board footprint against the wearable enclosure's mechanical constraints. In parallel, I validated the sensor data path end-to-end on a dev-board-level setup before the final board was finished, so firmware, transport, and dashboard bugs got caught early and cheaply rather than after fabrication. Power budgeting ran throughout: I measured a 0.7 W baseline with all sensors running continuously, then went looking for where that power was actually going.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Engineering Decisions</div>
+        <div class="cs-body">
+          <ul>
+            <li><strong>ESP32-S3 over a discrete MCU + radio.</strong> Integrated Wi-Fi/BLE plus enough processing headroom to service eight concurrent sensor streams from one chip simplified both the schematic and the firmware architecture, versus pairing a separate wireless module with an MCU.</li>
+            <li><strong>Custom multilayer PCB instead of stacked breakout boards.</strong> Eight heterogeneous sensors, mixing I2C, SPI, and low-level analog signals, sharing one power plane meant grounding and power distribution had to be controlled at the layout level; noise on an analog physiological channel is exactly what stacked breakout boards make worse. The layout was also driven by the mechanical footprint the wearable enclosure needed, not just electrical convenience.</li>
+            <li><strong>Sensor power gating + per-channel sampling-rate tuning</strong> instead of running all eight sensors continuously. It switches each sensor's rail on only when it needs to sample, and drops each channel's rate to the minimum the research protocol actually requires. Together these cut system power from 0.7 W to 0.4 W, a ~43% reduction that directly extends wearable battery life.</li>
+            <li><strong>microSD logging as a local fallback</strong> alongside the wireless link. A wearable research device can't assume it always has a live connection, so local storage guarantees no data loss even if the MQTT link drops mid-session.</li>
+            <li><strong>MQTT over a heavier protocol</strong> for the device-to-server link, because its lightweight publish/subscribe model suits a power- and bandwidth-constrained wireless device. From there, a FastAPI backend with WebSockets pushes that data to a live dashboard so researchers can watch a session in real time instead of only reviewing logs afterward.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">CAD / PCB</div>
+        <div class="gallery cols-2">
+          <div class="gallery-item">
+            <img src="../images/hilab-schematic.png" alt="Altium schematic for the wearable sensor PCB" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Altium schematic: ESP32-S3 core, eight sensors (AS7343, ENS160, MLX90632, VEML7700, LSM6DS3, SCD41, BME280, ICS43434), power gating MOSFET, level shifters</div>
+          </div>
+          <div class="gallery-item">
+            <img src="../images/hilab-pcb-layout.png" alt="Multilayer PCB routing layout" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Multilayer PCB layout, PC_V1.0: microSD, I2S microphone, and sensor routing around the ESP32-S3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Analysis</div>
+        <div class="cs-body">
+          <p>Power budgeting was the core analysis: measuring per-sensor current draw, identifying which channels dominated the 0.7 W baseline, and modeling the effect of gating each sensor's duty cycle and lowering its sampling rate before committing to firmware changes. I also compared wireless strategies (continuous streaming vs. burst/store-and-forward) and storage strategies (wireless-only vs. local microSD) against the power and reliability requirements before settling on the hybrid streaming-plus-local-log architecture.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Manufacturing</div>
+        <div class="cs-body">
+          <p>The board is fully designed in Altium: schematic, multilayer stack-up, and layout optimized for the wearable enclosure's mechanical envelope. Fabrication and SMT assembly of the final board are the next milestone. System-level bring-up and the power/pipeline validation below were done on a dev-board-level setup using the same ESP32-S3 core and sensor set while the final PCB was in layout, which is the standard way to de-risk a board before committing it to fab.</p>
+        </div>
+        <div class="gallery cols-1">
+          <div class="gallery-item">
+            <img src="../images/hilab-breadboard.jpg" alt="Dev-board bring-up on breadboard" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Dev-board bring-up: ESP32-S3 with the same sensor set (MLX90632, ENS160, SCD41, VEML7700, LSM6DS3) on breadboard, used to validate firmware and the data pipeline ahead of the final PCB</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Testing</div>
+        <div class="cs-body">
+          <p>I validated the data pipeline end-to-end: sensor to embedded firmware to MQTT to FastAPI to WebSocket to dashboard, confirming that live dashboard values matched what was simultaneously written to the microSD log (the ground truth). Power draw was measured directly before and after each gating/sampling-rate change rather than estimated from datasheets, so the 0.7 W → 0.4 W figure reflects measured hardware behavior.</p>
+        </div>
+        <div class="gallery cols-1">
+          <div class="gallery-item">
+            <img src="../images/hilab-dashboard.png" alt="Live pain-tracking dashboard with environmental sensor charts" onclick="openLightbox(this.src)" loading="lazy" />
+            <div class="gallery-caption">Live monitoring dashboard: MQTT/WebSocket-connected, streaming ambient temperature, humidity, pressure, CO2, AQI, and TVOC alongside the pain-labeling interface</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Validation</div>
+        <div class="cs-body">
+          <p>Each of the eight sensor channels was checked against expected physiological/environmental value ranges to confirm the signal chain wasn't introducing noise or dropouts, and dashboard values were cross-checked against the microSD log to confirm the wireless path wasn't silently losing samples. The power reduction was validated the same way: measured, not estimated.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Challenges</div>
+        <div class="cs-body">
+          <p>Eight sensors don't share one set of electrical requirements: different voltage rails, different bus protocols, different noise sensitivities. All of it had to converge onto one power architecture without a noisy digital sensor corrupting a low-level analog channel. Real power savings also meant fighting for milliwatts in several small places rather than finding one big fix, and keeping the board small enough for a wearable enclosure limited how much routing margin I had to work with.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Lessons Learned</div>
+        <div class="cs-body">
+          <p>Wearable power budgets are won in a dozen small decisions, not one redesign. Gating and sampling-rate choices added up to a bigger win than any single component swap would have. Validating the data pipeline on a dev board before the final PCB existed caught software and architecture problems while they were still cheap to fix. And for a wearable system, power, mechanical form factor, and data reliability aren't separable problems: a decision made for one has direct consequences for the others.</p>
+        </div>
+      </div>
+
+      <div class="cs-section">
+        <div class="cs-label">Future Improvements</div>
+        <div class="cs-body">
+          <p>Fabricate and assemble the multilayer PCB and integrate it into the final wearable enclosure; run wear trials with the fabricated hardware to validate battery life and comfort outside the lab bench; and explore deeper power savings (event-driven sampling, deeper sleep states) once the pain-research protocol locks in its actual required sampling cadence.</p>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</div>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <span id="lightbox-close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>
