@@ -276,13 +276,3 @@ table.data-table tr:last-child td { border-bottom: none; }
   .breadcrumb { margin-bottom: 52px; }
   .gallery.cols-2, .gallery.cols-3 { grid-template-columns: 1fr; }
 }
-
-/* Project reading layout */
-:root{--bg:#161815;--muted:#c3c7bf;--line:#41453f;--faint:#a7ada3}
-.detail-shell{max-width:100%;width:min(calc(100% - 42px),900px)}
-.detail-header{text-align:left;margin:48px 0 26px}
-.detail-header h1{letter-spacing:-.06em}
-.cs-label,.detail-badge,.breadcrumb a{color:#ff8056;font-family:monospace}
-.cs-body{max-width:74ch;font-size:1.05rem}
-.detail-list{margin-bottom:24px}
-.reveal{opacity:1;transform:none}
